@@ -1,0 +1,39 @@
+<div class="p-4 max-w-6xl mx-auto">
+  <div class="flex flex-col md:flex-row gap-4 mb-4">
+    <input
+      type="text"
+      placeholder="Search coin..."
+      class="border p-2 rounded"
+      [(ngModel)]="search"
+      (input)="applyFilter()"
+    />
+
+    <select
+      class="border p-2 rounded"
+      [(ngModel)]="sort"
+      (change)="applyFilter()"
+    >
+      <option value="">Sort</option>
+      <option value="price-asc">Price ↑</option>
+      <option value="price-desc">Price ↓</option>
+      <option value="change">% Change</option>
+    </select>
+
+    <button
+      class="bg-blue-500 text-white px-4 rounded"
+      (click)="fetchCoins()"
+    >
+      Refresh
+    </button>
+  </div>
+
+  <div *ngIf="loading">Loading...</div>
+  <div *ngIf="error" class="text-red-500">{{ error }}</div>
+
+  <div class="grid gap-2">
+    <app-coin-item
+      *ngFor="let coin of filteredCoins"
+      [coin]="coin"
+    ></app-coin-item>
+  </div>
+</div>
