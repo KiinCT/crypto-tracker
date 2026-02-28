@@ -7,13 +7,15 @@ import { AppComponent } from './app.component';
 import { DashboardComponent } from './pages/dashboard/dashboard.component';
 import { CoinItemComponent } from './components/coin-item/coin-item.component';
 import { PricePipe } from './pipes/price.pipe';
+import { ImageUploadComponent } from './pages/image-upload/image-upload.component';
 
 @NgModule({
   declarations: [
     AppComponent,
     DashboardComponent,
     CoinItemComponent,
-    PricePipe
+    PricePipe,
+    ImageUploadComponent
   ],
   imports: [
     BrowserModule,
